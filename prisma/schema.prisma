@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PrayerType {
+  ORATIO_DOMINICA_AVE_MARIA
+  ORATIO_PRO_SACERDOTE
+  PRECATIO_ROSARII
+  PRECATIO_SAGITTAE
+  MISSA
+}
+
+model Profile {
+  id           String         @id @default(uuid()) @db.Uuid
+  name         String
+  baptismName  String
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  groups       ProfileGroup[]
+  offerings    Offering[]
+  sessions     Session[]
+
+  @@unique([name, baptismName])
+}
+
+model Group {
+  id         Int             @id @default(autoincrement())
+  name       String          @unique
+  sortOrder  Int
+  isRestricted Boolean       @default(false)
+  isActive   Boolean         @default(true)
+  profiles   ProfileGroup[]
+  campaigns  CampaignGroup[]
+  offerings  Offering[]
+}
+
+model ProfileGroup {
+  profileId String   @db.Uuid
+  groupId   Int
+  createdAt DateTime @default(now())
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([profileId, groupId])
+}
+
+model Campaign {
+  id                String          @id @default(uuid()) @db.Uuid
+  slug              String          @unique
+  title             String
+  priestName        String
+  priestBaptismName String?
+  description       String?
+  startsAt          DateTime?
+  endsAt            DateTime?
+  isActive          Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  groups            CampaignGroup[]
+  offerings         Offering[]
+}
+
+model CampaignGroup {
+  campaignId String   @db.Uuid
+  groupId    Int
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  group      Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([campaignId, groupId])
+}
+
+model Offering {
+  id           String     @id @default(uuid()) @db.Uuid
+  profileId    String     @db.Uuid
+  campaignId   String     @db.Uuid
+  groupId      Int?
+  prayerType   PrayerType
+  count        Int
+  submissionId String     @db.Uuid
+  createdAt    DateTime   @default(now())
+  profile      Profile    @relation(fields: [profileId], references: [id], onDelete: Restrict)
+  campaign     Campaign   @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  group        Group?     @relation(fields: [groupId], references: [id], onDelete: Restrict)
+
+  @@unique([profileId, campaignId, submissionId, prayerType])
+  @@index([campaignId, groupId, prayerType])
+  @@index([profileId, campaignId, createdAt])
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  tokenHash String   @unique
+  profileId String   @db.Uuid
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}
+
+model LoginThrottle {
+  key       String   @id
+  attempts  Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

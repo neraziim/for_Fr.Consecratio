@@ -1,0 +1,7 @@
+node_modules/
+.next/
+src/generated/
+*.tsbuildinfo
+.env*
+!.env.example
+.pnpm-store/
