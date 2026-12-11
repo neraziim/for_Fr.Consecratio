@@ -54,7 +54,7 @@ export function OfferingForm({ groups, selected }: { groups: GroupOption[]; sele
   }
 
   return <form className="card" onSubmit={submit} aria-busy={busy}>
-    <label className="field">어느 이름으로 봉헌하시겠어요?
+    <label className="field">
       <select value={group} required disabled={busy || pendingGroup !== null}
         onChange={(event) => {
           const value = event.target.value;
@@ -70,7 +70,7 @@ export function OfferingForm({ groups, selected }: { groups: GroupOption[]; sele
         }}>
         <option value="" disabled>봉헌 단체를 선택하세요</option>
         {groups.map(({ id, name, isRestricted }) => <option key={id} value={id}>
-          {isRestricted ? `🔒 ${name}${selected.includes(id) ? '' : ' ()'}` : name}
+          {isRestricted ? `${name}${selected.includes(id) ? '' : ''}` : name}
         </option>)}
         <option value="personal">개인 봉헌</option>
       </select>

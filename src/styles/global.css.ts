@@ -19,17 +19,17 @@ globalStyle('main', { paddingBlock: '24px 52px', minHeight: '65vh' });
 globalStyle('header', { paddingTop: 16 });
 globalStyle('footer', { paddingBlock: '16px 32px', borderTop: `1px solid ${color.border}`, color: color.muted });
 globalStyle('nav, .actions', { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 });
-globalStyle('h1, h2, h3, legend', { color: color.heading, lineHeight: 1.3, fontWeight: 750 });
-globalStyle('h1', { fontSize: 'clamp(30px, 8vw, 44px)', margin: '0 0 16px', letterSpacing: '-0.045em' });
+globalStyle('h1, h2, h3, legend', { color: color.heading, lineHeight: 1.3, fontWeight: 700 });
+globalStyle('h1', { fontSize: 30, margin: '0 0 16px', letterSpacing: '-0.045em' });
 globalStyle('h2', { fontSize: 24, margin: '0 0 12px', letterSpacing: '-0.035em' });
-globalStyle('h3', { fontSize: 19, margin: '0 0 8px' });
+globalStyle('h3', { fontSize: 16, margin: '0 0 8px' });
 globalStyle('p', { margin: '0 0 16px' });
 globalStyle('p:last-child', { marginBottom: 0 });
 globalStyle('section + section, section + form, form + section', { marginTop: 20 });
 globalStyle('a', { color: color.dark });
 globalStyle('button, input, select', { font: 'inherit', color: 'inherit', minWidth: 0 });
 globalStyle('button, a.button, nav a', {
-  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, padding: '6px 13px',
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, padding: '2px 12px',
   borderRadius: 10, textDecoration: 'none', cursor: 'pointer', fontWeight: 700,
 });
 globalStyle('button, a.button', { background: color.surface, color: color.dark, border: `1px solid ${color.accent}` });
