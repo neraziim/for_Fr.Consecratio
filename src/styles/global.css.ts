@@ -25,30 +25,30 @@ globalStyle('h2', { fontSize: 24, margin: '0 0 12px', letterSpacing: '-0.035em' 
 globalStyle('h3', { fontSize: 16, margin: '0 0 8px' });
 globalStyle('p', { margin: '0 0 16px' });
 globalStyle('p:last-child', { marginBottom: 0 });
-globalStyle('section + section, section + form, form + section', { marginTop: 20 });
+globalStyle('section + section, section + form, form + section', { marginTop: 10 });
 globalStyle('a', { color: color.dark });
 globalStyle('button, input, select', { font: 'inherit', color: 'inherit', minWidth: 0 });
 globalStyle('button, a.button, nav a', {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, padding: '2px 12px',
-  borderRadius: 10, textDecoration: 'none', cursor: 'pointer', fontWeight: 700,
+  borderRadius: 10, textDecoration: 'none', cursor: 'pointer', fontWeight: 600,
 });
 globalStyle('button, a.button', { background: color.surface, color: color.dark, border: `1px solid ${color.accent}` });
 globalStyle('button.primary, a.primary', { background: color.primary, color: color.surface, borderColor: color.primary });
 globalStyle('button:disabled, input:disabled', { opacity: 0.6, cursor: 'not-allowed' });
 globalStyle(':focus-visible', { outline: `3px solid ${color.dark}`, outlineOffset: 3 });
 globalStyle('input:not([type=checkbox]), select', {
-  width: '100%', minHeight: 48, border: `1px solid ${color.muted}`, borderRadius: 10,
+  width: '100%', minHeight: 24, border: `1px solid ${color.muted}`, borderRadius: 10,
   background: color.surface, padding: '8px 12px',
 });
 globalStyle('label, legend', { fontWeight: 650 });
 globalStyle('fieldset', { minWidth: 0, padding: 0, margin: '16px 0', border: 0 });
 globalStyle('legend', { padding: 0, marginBottom: 8 });
 globalStyle('.field', { display: 'grid', gap: 6, marginBottom: 12 });
-globalStyle('.check', { display: 'flex', alignItems: 'center', minHeight: 48, gap: 10 });
+globalStyle('.check', { display: 'flex', alignItems: 'center', minHeight: 36, gap: 10 });
 globalStyle('.check input', { width: 20, height: 20, accentColor: color.dark, flexShrink: 0 });
 globalStyle('.card', { background: color.surface, border: `1px solid ${color.border}`, borderRadius: 16, padding: 18 });
-globalStyle('.hero', { padding: '32px 0 28px', borderTop: `3px solid ${color.accent}` });
-globalStyle('.hero-emblem', { display: 'block', marginBottom: 16 });
+globalStyle('.hero', { padding: '20px 0 16px', borderTop: `3px solid ${color.accent}` });
+globalStyle('.hero-emblem', { display: 'block' });
 globalStyle('.muted', { color: color.muted });
 globalStyle('.feedback', { marginBlock: 12, padding: 12, borderRadius: 10, background: color.background, color: color.dark });
 globalStyle('dl', { margin: 0 });
@@ -62,11 +62,11 @@ globalStyle('.prayer label', { display: 'block', marginBottom: 5 });
 globalStyle('.submit', { marginTop: 16 });
 globalStyle('ul.history', { paddingInlineStart: 20, marginBottom: 0 });
 
-globalStyle('.dashboard-heading', { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 12 });
+globalStyle('.dashboard-heading', { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 4 });
 globalStyle('.dashboard-heading h2', { margin: 0 });
 globalStyle('.dashboard-grid', { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, alignItems: 'start' });
 globalStyle('.dashboard-group', {
-  minWidth: 0, background: color.surface, border: `1px solid ${color.border}`, borderRadius: 12,
+  minWidth: 0, background: color.surface, border: `1px solid ${color.border}`, borderRadius: 4,
 });
 globalStyle('.dashboard-group summary', { minHeight: 48, padding: '10px 10px 8px', cursor: 'pointer', color: color.heading });
 globalStyle('.dashboard-group summary span', { display: 'block' });
