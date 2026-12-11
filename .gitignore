@@ -5,3 +5,8 @@ src/generated/
 .env*
 !.env.example
 .pnpm-store/
+
+# Internal development documents
+/README.md
+/CODEX_INSTRUCTIONS.md
+/IMPLEMENTATION_REPORT.md
