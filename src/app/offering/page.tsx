@@ -16,7 +16,7 @@ export default async function Offering() {
   if (!profile) redirect('/login');
   const [current, { groups, selected }, stats] = await Promise.all([campaign(), groupOptions(profile.id), statistics()]);
   return <>
-    <h1>기도 봉헌하기</h1>
+    <h2>기도 봉헌하기</h2>
     <p>{profile.name}님, 봉헌할 기도 수를 입력해 주세요.</p>
     {current.startsAt && <p>시작 {formatDate(current.startsAt)} (한국 시간)</p>}
     {current.endsAt && <p>종료 {formatDate(current.endsAt)} (한국 시간)</p>}

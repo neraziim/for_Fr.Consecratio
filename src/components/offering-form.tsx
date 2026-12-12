@@ -101,7 +101,7 @@ export function OfferingForm({ groups, selected }: { groups: GroupOption[]; sele
         </div>;
       })}
       <div className="submit">
-        <p>봉헌 대상 <strong>{groupName ?? '선택 필요'}</strong></p>
+        <p>단체 <strong>{groupName ?? '선택 필요'}</strong></p>
         <button type="submit" className="primary" disabled={!group || !hasCounts}>{busy ? '저장 중…' : '기도 봉헌하기'}</button>
       </div>
     </fieldset>

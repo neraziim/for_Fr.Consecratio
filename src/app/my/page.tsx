@@ -16,8 +16,7 @@ export default async function My() {
   if (!profile) redirect('/login');
   const [{ groups, selected }, stats] = await Promise.all([groupOptions(profile.id), statistics(profile.id)]);
   return <>
-    <h1>나의 봉헌</h1>
-    <p>{profile.name} {profile.baptismName}님</p>
+    <h2>{profile.name} {profile.baptismName}님이 봉헌한 기도</h2>
     <p><Link className="button primary" href="/offering">기도 봉헌하기</Link></p>
     <section className="card"><h2>전체 기도</h2><Totals totals={stats.totals} /></section>
     <section className="card">

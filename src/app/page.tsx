@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!current) return {};
   const title = current.title;
   const description =
-    current.description || '신부님을 위한 감사의 기도를 함께 봉헌합니다.';
+    current.description || '신부님을 위한 기도를 함께 봉헌합니다.';
   const origin = process.env.APP_ORIGIN;
   return {
     title: { absolute: title },

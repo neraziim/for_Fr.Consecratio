@@ -6,7 +6,7 @@ import '@/styles/global.css';
 
 export const metadata: Metadata = {
   title: { default: '기도 봉헌', template: '%s | 기도 봉헌' },
-  description: '신부님을 위한 감사의 기도를 함께 봉헌합니다.',
+  description: '신부님을 위한 기도를 함께 봉헌합니다.',
   icons: {
     icon: { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
   },

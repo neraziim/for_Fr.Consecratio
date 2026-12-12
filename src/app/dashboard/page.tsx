@@ -8,7 +8,7 @@ export const metadata = { title: '단체별 기도 현황' };
 
 export default async function Dashboard() {
   const stats = await statistics();
-  const personal = stats.groups.find(({ id }) => id === null);
+  //const personal = stats.groups.find(({ id }) => id === null);
   // statistics already orders groups by sortOrder and then ID, which stable sorting retains for ties.
   const groups = stats.groups.filter(({ id }) => id !== null).map((group) => ({
     ...group,
@@ -16,7 +16,7 @@ export default async function Dashboard() {
   })).sort((a, b) => a.sum === b.sum ? 0 : a.sum > b.sum ? -1 : 1);
 
   return <>
-    <h1>단체별 기도 현황</h1>
+    <h3>단체별 기도 현황</h3>
     <section aria-labelledby="overall">
       <h2 id="overall">전체 기도봉헌</h2>
       <p><strong>{formatCount(BigInt(stats.people))}명</strong>이 기도를 봉헌했습니다.</p>
@@ -35,9 +35,5 @@ export default async function Dashboard() {
         </details>)}
       </div>
     </section>
-    {personal && <section className="card">
-      <h2>{personal.name}</h2>
-      <Totals totals={personal.totals} />
-    </section>}
   </>;
 }
